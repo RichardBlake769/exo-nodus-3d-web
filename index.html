@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EXO-NODUS — Escultura 3D Interactiva (Blender → Web)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,2 28,9 28,23 16,30 4,23 4,9' fill='%230b141c' stroke='%231ce8ff' stroke-width='2.5'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.js",
+        "three/addons/loaders/GLTFLoader.js": "./vendor/three/GLTFLoader.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot" aria-hidden="true"></span>
+      <span>EXO-NODUS</span>
+    </div>
+    <nav class="controls" aria-label="Controles de escena 3D">
+      <button id="btn-expand" type="button" class="btn">Expandir red</button>
+      <button id="btn-pause" type="button" class="btn">Pausar</button>
+      <button id="btn-reset" type="button" class="btn">Reiniciar vista</button>
+      <button id="btn-metrics" type="button" class="btn btn-ghost">Métricas</button>
+    </nav>
+  </header>
+
+  <div id="stage-wrap" class="stage-wrap" aria-label="Escultura interactiva 3D del logo EXO-NODUS">
+    <canvas id="canvas-3d"></canvas>
+    <img
+      id="poster-fallback"
+      class="poster-fallback"
+      src="./assets/poster.png"
+      alt="Logo 3D EXO-NODUS — AI Automations & Digital Business Intelligence"
+    />
+    <div id="hint-pill" class="hint-pill">
+      Pasa el cursor sobre un nodo · Arrastra para rotar · Clic para expandir
+    </div>
+    <aside id="metrics-panel" class="metrics-panel" hidden>
+      <div class="metrics-title">Telemetría WebGL</div>
+      <dl id="metrics-list"></dl>
+    </aside>
+  </div>
+
+  <main class="story">
+    <section class="chapter chapter-hero" data-chapter="0">
+      <div class="card card-hero">
+        <p class="eyebrow">BLENDER → GLTF 2.0 → THREE.JS</p>
+        <h1>EXO-NODUS</h1>
+        <p class="lead">
+          AI Automations · Digital Business Intelligence. Escultura paramétrica modelada en Blender con
+          7 nodos de titanio cepillado y 15 enlaces ópticos cian vivos en el navegador.
+        </p>
+      </div>
+    </section>
+
+    <section class="chapter" data-chapter="1">
+      <div class="card">
+        <p class="eyebrow">01 · ARQUITECTURA DE 7 NODOS</p>
+        <h2>Geometría compartida y física de resortes a 120 Hz</h2>
+        <p>
+          Los 7 hexágonos biselados comparten una única malla fuente exportada desde Blender. Cada nodo
+          conserva su postura de reposo inmutable y responde con resortes amortiguados al cursor o al
+          desplazamiento.
+        </p>
+      </div>
+    </section>
+
+    <section class="chapter" data-chapter="2">
+      <div class="card">
+        <p class="eyebrow">02 · 15 ENLACES ÓPTICOS DINÁMICOS</p>
+        <h2>6 radiales, 6 perimetrales y 3 cuerdas internas</h2>
+        <p>
+          Al expandir o interactuar con cualquier nodo, los 15 haces cian se recalculan en tiempo real
+          para mantenerse acoplados a la red, mientras una onda luminosa periódica recorre el núcleo.
+        </p>
+      </div>
+    </section>
+
+    <section class="chapter chapter-end" data-chapter="3">
+      <div class="card">
+        <p class="eyebrow">03 · INSPECCIÓN LIBRE</p>
+        <h2>Tu orientación se conserva a lo largo de toda la página</h2>
+        <p>
+          Arrastra en cualquier dirección para inspeccionar los biseles metálicos, haz clic para
+          desplegar la red completa o usa <strong>Reiniciar vista</strong> para volver al encuadre
+          frontal de estudio.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
